@@ -1,0 +1,55 @@
+import type { EntityDef } from '../../core/entity.js';
+
+export const customers: EntityDef = {
+  key: 'customers',
+  table: 'customers',
+  module: 'sales',
+  label: 'Customers',
+  singular: 'Customer',
+  labelSql: 'name',
+  searchable: ['code', 'name', 'email', 'phone', 'city'],
+  defaultSort: 'name asc',
+  fields: [
+    { name: 'code', label: 'Code', type: 'string', sequence: 'customer', list: true },
+    { name: 'name', label: 'Name', type: 'string', required: true, list: true },
+    { name: 'email', label: 'Email', type: 'email', list: true },
+    { name: 'phone', label: 'Phone', type: 'string', list: true },
+    { name: 'address', label: 'Address', type: 'text' },
+    { name: 'city', label: 'City', type: 'string', list: true },
+    { name: 'country', label: 'Country', type: 'string' },
+    { name: 'tax_id', label: 'Tax ID', type: 'string' },
+    { name: 'payment_terms', label: 'Payment terms (days)', type: 'integer', default: 30, min: 0 },
+    { name: 'credit_limit', label: 'Credit limit', type: 'money', default: 0, min: 0 },
+    {
+      name: 'balance_due',
+      label: 'Balance due',
+      type: 'money',
+      readonly: true,
+      list: true,
+      virtual: "SELECT COALESCE(SUM(i.total - i.amount_paid),0) FROM invoices i WHERE i.customer_id = t.id AND i.status IN ('issued','partial')",
+    },
+    { name: 'active', label: 'Active', type: 'boolean', default: true, list: true },
+  ],
+};
+
+export const salesOrders: EntityDef = {
+  key: 'sales-orders',
+  table: 'sales_orders',
+  module: 'sales',
+  label: 'Sales Orders',
+  singular: 'Sales Order',
+  labelSql: 'number',
+  searchable: ['number', 'notes'],
+  readonlyEntity: true,
+  dateField: 'order_date',
+  fields: [
+    { name: 'number', label: 'Number', type: 'string', readonly: true, list: true },
+    { name: 'customer_id', label: 'Customer', type: 'ref', ref: 'customers', required: true, list: true },
+    { name: 'warehouse_id', label: 'Warehouse', type: 'ref', ref: 'warehouses' },
+    { name: 'order_date', label: 'Order date', type: 'date', list: true },
+    { name: 'delivery_date', label: 'Delivery date', type: 'date' },
+    { name: 'status', label: 'Status', type: 'enum', options: ['draft', 'confirmed', 'delivered', 'invoiced', 'cancelled'], readonly: true, list: true },
+    { name: 'notes', label: 'Notes', type: 'text' },
+    { name: 'total', label: 'Total', type: 'money', readonly: true, list: true },
+  ],
+};

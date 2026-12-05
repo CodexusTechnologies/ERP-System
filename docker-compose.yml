@@ -1,0 +1,36 @@
+# Codexus ERP — one-command local deployment
+#   docker compose up -d --build   →  http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: codexus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-codexus}
+      POSTGRES_DB: codexus_erp
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U codexus -d codexus_erp']
+      interval: 5s
+      retries: 10
+
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment:
+      DATABASE_URL: postgres://codexus:${POSTGRES_PASSWORD:-codexus}@db:5432/codexus_erp
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-to-a-long-random-secret-value}
+      CORS_ORIGIN: http://localhost:8080
+      SEED_DEMO: ${SEED_DEMO:-true}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    ports:
+      - '8080:80'
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  pgdata:

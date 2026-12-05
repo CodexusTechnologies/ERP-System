@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* Codexus brand — derived from the company logo: deep navy #020181 and electric cyan #01FFFF */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #03032b;
+  --color-navy-900: #05064a;
+  --color-navy-800: #0a0b6b;
+  --color-navy-700: #020181;
+  --color-navy-600: #1a19a3;
+  --color-navy-500: #3533c2;
+  --color-navy-100: #e4e4fb;
+  --color-navy-50: #f2f2fd;
+  --color-cyan-brand: #01ffff;
+  --color-cyan-600: #00b8c4;
+  --color-cyan-700: #008c99;
+  --color-ink: #10122b;
+  --color-muted: #5f6380;
+  --color-line: #e6e7ef;
+  --color-canvas: #f5f6fa;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  @apply bg-canvas text-ink antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+@utility card {
+  @apply rounded-xl border border-line bg-white shadow-[0_1px_2px_rgba(16,18,43,0.04)];
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-navy-700 text-white hover:bg-navy-600;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:bg-navy-50;
+}
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-navy-50 hover:text-ink;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none placeholder:text-slate-400 focus:border-navy-500 focus:ring-2 focus:ring-navy-100;
+}
+@utility label {
+  @apply mb-1 block text-xs font-medium text-muted;
+}
+@utility th {
+  @apply whitespace-nowrap px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-muted;
+}
+@utility td {
+  @apply whitespace-nowrap px-4 py-3 text-sm;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d6e3;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
